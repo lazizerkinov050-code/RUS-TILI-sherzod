@@ -41,7 +41,7 @@ main{padding-block:18px 50px;padding-left:max(18px,env(safe-area-inset-left,0px)
 .ru{font-family:var(--display);font-weight:650}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center}
 .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;font-size:12px}
-.clock{font:700 52px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.clock{font:700 52px/1.1 var(--display);font-variant-numeric:tabular-nums}.clock small{font-size:.42em;color:var(--muted);margin-left:2px}
 .candles{display:flex;gap:9px;align-items:flex-end;justify-content:center;height:128px;padding:0 6px}
 .candle{width:20px;height:var(--h);background:linear-gradient(90deg,rgb(0 0 0/.18),transparent 35%,rgb(255 255 255/.28) 60%,rgb(0 0 0/.12)),var(--c);border-radius:5px 5px 2px 2px;position:relative}
 .candle::before{content:"";position:absolute;left:4px;bottom:calc(100% + 3px);width:12px;height:20px;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(circle at 50% 70%,#fffbe0,#ffc247 55%,#ff7a1a);box-shadow:0 0 22px 8px rgb(255 170 60/.35);animation:fl 1.7s ease-in-out infinite alternate;animation-delay:var(--d)}

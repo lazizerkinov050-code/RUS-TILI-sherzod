@@ -180,7 +180,7 @@ $('#view').innerHTML=inS&&SESSION.type!=='cards'?sessionView():V[key](n);
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key));
 $('#title').textContent=NAV.find(x=>x[0]===key)[1];$('#xp').textContent=`🔥 ${streak()} · ⭐ ${xpToday()}`;tick()}
 const begin=()=>{if(SESSION)SESSION.home=location.hash;render();scrollTo(0,0)};
-function tick(){const c=$('#clock');if(c)c.textContent=new Date().toTimeString().slice(0,8)}
+function tick(){const c=$('#clock');if(c){const t=new Date().toTimeString();c.innerHTML=t.slice(0,5)+'<small>'+t.slice(5,8)+'</small>'}}
 function copyText(el){const fail=()=>{el.select();toast('Matn belgilandi, qo\'lda nusxalang')};if(navigator.clipboard)navigator.clipboard.writeText(el.value).then(()=>toast('Nusxalandi'),fail);else fail()}
 function answer(ok,k){const s=SESSION;if(ok){s.ok=(s.ok||0)+1;addXP(2)}if(k)grade(k,ok);plan('quiz')}
 function nextStep(){const s=SESSION;s.i++;if(s.type==='quiz'){s.pick=null;if(s.i===s.qs.length&&s.lesson!=null){const p=Math.round(s.ok/s.qs.length*100);if(p>=80&&!(S.lessons[s.lesson]>=80)){addXP(20)}if(p>=80)plan('lesson');S.lessons[s.lesson]=Math.max(p,S.lessons[s.lesson]||0);save()}}if(s.type==='type'){s.res=null;s.val=''}if(s.type==='speak')s.heard='';if(s.type==='build')prepBuild();render();autoSay();const t=$('#ta');if(t)t.focus()}
